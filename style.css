@@ -1,6 +1,9 @@
 body {
     user-select: none;
     overflow: hidden;
+    color: white;
+    font-family: "broadsheet";
+    font-size: 16pt;
 }
 
 canvas {
@@ -12,7 +15,104 @@ canvas {
     z-index: -1; 
 }
 
-.text {
-    padding: 2em;
+.popup {
+    position: fixed;
+    inset: 30px;
+    width: 80vw;
+    max-width: calc(100vw - 60px);
+    max-height: calc(100vh - 60px);
+    height: fit-content;
+    margin: auto;
+    
+    padding-top: 10em;
+    padding-bottom: 10em;
+
+    padding-left: 10em;
+    padding-right: 10em;
+
+    box-sizing: border-box;
+    background: url(box.png); 
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 220ms ease, visibility 0s linear 220ms;
+}
+
+.popup.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 220ms ease, visibility 0s;
+}
+
+#guidance {
+    position: fixed;
+    top: 3em;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 900;
+    width: max-content;
+    max-width: calc(100vw - 60px);
+    text-align: center;
+    font-size: 40pt;
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 450ms ease, visibility 0s linear 450ms;
+}
+
+#guidance.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 450ms ease, visibility 0s;
+}
+
+h1 {
+    margin: none;
+    padding: 0;
+    font-size: 30pt;
+    position: relative;
+    left:-.5em;
+    
+
+    
+}
+
+li {
+    list-style-type: none;
+    font-size: 14pt;
+}
+
+a {
+    color: rgb(255, 204, 138);
+}
+
+
+#tally {
+    font-size: 20pt;
+    margin-right: 4em;
+    color: rgb(255, 204, 138);
+}
+
+
+button {
+    font-family: 'Broadsheet';
+    font-size: 16pt;
+    padding: .5em 1em .5em 1em;
     color: white;
+    background-color: black;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: 0px 0px 20px 0px rgba(255, 204, 138, 0.199);
+    transition: 1s ease-in-out;
+}
+
+button:hover {
+    box-shadow: 0px 0px 20px 0px rgba(255, 204, 138);
+    transition: 1s ease-in-out;
 }

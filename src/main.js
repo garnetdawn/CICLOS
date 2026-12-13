@@ -8,6 +8,61 @@ import { AdvancedBloomFilter } from 'pixi-filters';
 
 
 (async () => {
+    const CREDITS_POPUP_THRESHOLD = 5;
+    const creditsPopup = document.querySelector('.popup');
+    const tally = document.querySelector('#tally');
+    let creditsPopupShown = false;
+
+    const getCreditsTallyMessage = (leavesEaten, leavesFed) => {
+        if (leavesEaten === 2 && leavesFed === 3) {
+            return 'You fed yourself and all your brethren as fairly as you could... '
+                + 'Only the dawn will tell if it was enough. Yet you rest with a clear mind. '
+                + 'You did all that you could for you and the others.';
+        }
+
+        if (leavesEaten >= 2 && leavesFed >= 1) {
+            const otherCount = leavesFed === 1
+                ? 'one other'
+                : `${String(leavesFed)} others`;
+            return 'You fed yourself to survive until dawn. And thanks to you, '
+                + `${otherCount} might have the chance too.`;
+        }
+
+        if (leavesEaten === 5 && leavesFed === 0) {
+            return "You foraged for you survival and guaranteed it."
+                + "The same cannot be said to the three of your siblings. "
+                + "But that's the nature of the Cycle.";
+        }
+
+        if (leavesEaten <= 1 && leavesFed >= 1) {
+            return "You helped your siblings but didn't extend the same grace to yourself. "
+                + 'You die at dawn. Either a saviour or a fool, '
+                + 'you are grieved by the Cycle itself...';
+        }
+
+        return 'You remain within the Cycle.';
+    };
+
+    const updateCreditsPopup = () => {
+        if (!player || !creditsPopup || creditsPopupShown) return;
+
+        const foodTotal = (player.leavesEaten || 0) + (player.leavesFed || 0);
+        if (foodTotal >= CREDITS_POPUP_THRESHOLD) {
+            creditsPopupShown = true;
+            if (tally) {
+                tally.textContent = getCreditsTallyMessage(
+                    player.leavesEaten || 0,
+                    player.leavesFed || 0,
+                );
+            }
+            creditsPopup.classList.add('is-visible');
+        }
+    };
+
+    window.closePopup = () => {
+        creditsPopup?.classList.remove('is-visible');
+    };
+
     // Create the PixiJS app before loading and adding game objects.
     const app = new Application();
 
@@ -248,6 +303,7 @@ function spawnLeaves() {
         eatTex: eatTex,
         grabTex: grabTex,
         glowTex,
+        onFoodChanged: updateCreditsPopup,
         x,
         y,
     });
@@ -490,6 +546,27 @@ function chooseMask(maskName, maskSprite) {
 
     const start = viewport.toLocal(maskSprite.getGlobalPosition());
     const destination = { x: start.x, y: start.y - 600 }; // Pixi's y increases downward
+    const guidance = document.querySelector('#guidance');
+    const guidanceFadeDuration = 450;
+
+    const showGuidance = (message) => {
+        if (!guidance) return;
+
+        guidance.textContent = message;
+        guidance.classList.add('is-visible');
+
+        window.setTimeout(() => {
+            guidance.classList.remove('is-visible');
+        }, 5000);
+    };
+
+    window.setTimeout(() => {
+        showGuidance('Hunger hurts... find the golden glow.');
+
+        window.setTimeout(() => {
+            showGuidance('Not alone... Others hunger too... ');
+        }, 5000 + guidanceFadeDuration + 15000);
+    }, 2000);
 
     player = new spawn({
         app,
@@ -511,7 +588,11 @@ function chooseMask(maskName, maskSprite) {
         ease: 'easeInOutQuad', // easing name or custom easing function
         center: viewport.center, 
         removeOnComplete: true, // clean up plugin once finished
+
+        
     });
+
+    spawnLeaves();
 
     animateMaskExit(maskSprite);
     animateLogo(false);
@@ -652,6 +733,7 @@ for (const [maskSprite, maskName] of [
             player: currentPlayer,
             npc,
             ticker: app.ticker,
+            onFed: updateCreditsPopup,
         }),
         onSpawnLeaves: () => spawnLeaves(),
         answerSpacing: 300,

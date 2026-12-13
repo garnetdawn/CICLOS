@@ -8,56 +8,34 @@ export const dialogueTrees = {
     // Example:
     owl: {
         interactionRange: 300,
-         attention: { icon: 'leafGlow', range: 450 },
+         attention: { icon: 'friend', range: 450 },
          starts: [
-             { node: 'firstMeeting', when: { npc: { met: false } } },
-             { node: 'returnVisit', when: { npc: { met: true } } },
+             { node: 'Visit', when: { npc: { fed: false } } },
              { node: 'friendVisit', when: { npc: { fed: true } } },
          ],
          nodes: {
-             firstMeeting: {
-                 icon: 'friend',
+             Visit: {
+                 icon: 'friendWhat',
                 choices: [
-                     { icon: 'friendWhat', next: 'knowledge'},
-                     { icon: 'friend', next: 'knowledge' },
+                     { icon: 'no'},
+                     { icon: 'foodGlow', next: 'offerFood' },
                  ],
              },
-
-             knowledge: {
-                icons: ['friend', 'sad', 'what',],
-                choices: [
-                    { icon: 'sad', next: 'knowledgeTwo' },
-                    { icon: 'friend', next: 'knowledgeTwo' },
-                 ],
-            },
-
-             knowledgeTwo: {
-                icons: ['friend', 'foodWhat', 'foodGlow', 'eat'],
-                choices: [
-                    { icon: 'foodGlow', effects: [{ type: 'spawnLeaves' }] },
-                    { icon: 'what', next: 'knowledgeTwo' },
-                 ],
-            },
 
              offerFood: {
                  icon: 'foodWhat',
                  choices: [
-                     { icon: 'yes', effects: [{ type: 'feedNpc' }] },
+                     { icon: 'yes', when: { player: { carryingLeaf: true } }, effects: [{ type: 'feedNpc' }] },
                      { icon: 'no' },
                  ],
              },
-             returnVisit: {
-                 icon: 'leafGlow',
-                 when: { npc: { fed: false }},
-                 choices: [
-                    { icon: 'leafGlow', next: 'offerFood', when: { player: { carryingLeaf: true } } },
-                 ],
-             },
+             
              friendVisit: {
                  icon: 'friend',
                  when: { npc: { fed: true }},
                  choices: [
-                    { icon: 'friend' }
+                    { icon: 'friend' },
+                    { icon: 'foodGlow', next: 'offerFood' },
                  ],
              },
          },
@@ -66,83 +44,70 @@ export const dialogueTrees = {
         interactionRange: 300,
          attention: { icon: 'sad', range: 450 },
          starts: [
-             { node: 'firstMeeting', when: { npc: { met: false } } },
-             { node: 'visit', when: { npc: { fed: true } } },
+             { node: 'Visit', when: { npc: { fed: false } } },
+             { node: 'friendVisit', when: { npc: { fed: true } } },
          ],
          nodes: {
-            firstMeeting: {
-                 icon: 'sad',
+             Visit: {
+                 icon: 'friendWhat',
                 choices: [
-                     { icon: 'sad', next: 'firstMeeting'},
-                     { icon: 'friendWhat', next: 'friendship'},
-                 ],
-             },
-             friendship: {
-                 icon: 'sad',
-                choices: [
-                     { icon: 'friend', next: 'firstMeeting'},
-                     { icon: 'leafGlow', next: 'offerFood'},
-                 ],
-             },
-             offerFood: {
-                 icons: ['sad','friendWhat', 'sad'],
-                choices: [
-                     { icon: 'yes', when: { player: { carryingLeaf: true } }, effects: [{ type: 'feedNpc' }] },
                      { icon: 'no'},
+                     { icon: 'foodGlow', next: 'offerFood' },
                  ],
              },
 
-             visit: {
-                 icons: ['leafGlow', 'friend'],
-                choices: [
-                     { icon: 'friend'},
+             offerFood: {
+                 icon: 'foodWhat',
+                 choices: [
+                     { icon: 'yes', when: { player: { carryingLeaf: true } }, effects: [{ type: 'feedNpc' }] },
+                     { icon: 'no' },
                  ],
              },
              
-
-         }
+             friendVisit: {
+                 icon: 'friend',
+                 when: { npc: { fed: true }},
+                 choices: [
+                    { icon: 'friend' },
+                    { icon: 'foodGlow', next: 'offerFood' },
+                 ],
+             },
+         },
 
      },
      bun: {
         interactionRange: 300,
-         attention: { icon: 'no', range: 450 },
-         starts: [
-             { node: 'firstMeeting', when: { npc: { met: false } } },
-             { node: 'visit', when: { npc: { met: true , fed:false } } },
-             { node: 'fedVisit', when: { npc: { met: true , fed:true } } },
-
+         attention: { icon: 'foodWhat', range: 450 },
+          starts: [
+             { node: 'Visit', when: { npc: { fed: false } } },
+             { node: 'friendVisit', when: { npc: { fed: true } } },
          ],
          nodes: {
-            firstMeeting: {
-                 icon: 'no',
-                choices: [
-                     { icon: 'what'},
-                     { icon: 'friendWhat', next: 'offerFood' , when: { player: { carryingLeaf: true } }},
-                 ],
-             },
-             offerFood: {
-                 icons: ['foodWhat'],
-                choices: [
-                     { icon: 'yes', when: { player: { carryingLeaf: true } }, effects: [{ type: 'feedNpc' }] },
-                     { icon: 'no'},
-                 ],
-             },
-             visit: {
-                 icon: 'no',
-                choices: [
-                     { icon: 'leafGlow', next: 'offerFood' , when: { player: { carryingLeaf: true } }},
-                     { icon: 'what'},
-                 ],
-             },
-             fedVisit: {
+             Visit: {
                  icon: 'foodWhat',
                 choices: [
                      { icon: 'no'},
-                     { icon: 'leafGlow', next: 'offerFood' , when: { player: { carryingLeaf: true } }},
+                     { icon: 'foodGlow', next: 'offerFood' },
                  ],
              },
 
-     },
+             offerFood: {
+                 icon: 'foodWhat',
+                 choices: [
+                     { icon: 'yes', when: { player: { carryingLeaf: true } }, effects: [{ type: 'feedNpc' }] },
+                     { icon: 'no' },
+                 ],
+             },
+             
+             friendVisit: {
+                 icon: 'foodWhat',
+                 when: { npc: { fed: true }},
+                 choices: [
+                    { icon: 'no' },
+                    { icon: 'foodGlow', next: 'offerFood' },
+                 ],
+             },
+         },
 
 }}
 

@@ -21,6 +21,7 @@ export class spawn {
         this.app = app;
         this.seg = seg;
         this.leavesEaten = 0;
+        this.leavesFed = 0;
         this.mask = mask;
         this.move = move;
         this.color = color;

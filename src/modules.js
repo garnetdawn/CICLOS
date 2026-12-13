@@ -6,7 +6,7 @@ const carriedLeafFollowers = new WeakMap();
 // Creates a world leaf and wires its click actions.
 export function createLeaf({
     texture, parent, ticker, player, x, y,
-    app, viewport, eatTex, grabTex, glowTex
+    app, viewport, eatTex, grabTex, glowTex, onFoodChanged
 }) {
     const leaf = new Sprite(texture);
     leaf.position.set(x, y);
@@ -59,6 +59,7 @@ export function createLeaf({
                 ticker.remove(updateTint);
                 player.leavesEaten += 1;
                 player.addSegment();
+                if (onFoodChanged) onFoodChanged();
 
                 eatLeaf(leaf, ticker, () => {
                     leaf.removeFromParent();
@@ -101,7 +102,13 @@ export function createLeaf({
 }
 
 // Feed the nearest clicked NPC one carried leaf when the player is close enough.
-export function feedNearbyNpc({ player, npc, ticker, maxDistance = 300 }) {
+export function feedNearbyNpc({
+    player,
+    npc,
+    ticker,
+    maxDistance = 300,
+    onFed,
+}) {
     const distance = Math.hypot(
         player.container.x - npc.container.x,
         player.container.y - npc.container.y,
@@ -112,6 +119,8 @@ export function feedNearbyNpc({ player, npc, ticker, maxDistance = 300 }) {
         (child) => child.label === 'Carried leaf',
     );
     if (!leaf) return false;
+    player.leavesFed += 1;
+    if (onFed) onFed();
 
     const followPlayerBody = carriedLeafFollowers.get(leaf);
     if (followPlayerBody) {
